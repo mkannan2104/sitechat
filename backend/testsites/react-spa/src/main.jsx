@@ -1,0 +1,18 @@
+import React,{useEffect,useState} from 'react'
+import {createRoot} from 'react-dom/client'
+import {BrowserRouter,Routes,Route,Link,useNavigate,useParams} from 'react-router-dom'
+
+const Title=({t,d})=>{useEffect(()=>{document.title=t;let m=document.querySelector('meta[name=description]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)};m.content=d},[t,d]);return null}
+const Layout=({children})=><div><nav><Link to="/">Home</Link> <Link to="/services">Services</Link> <Link to="/about">About</Link> <Link to="/contact">Contact</Link></nav><main>{children}</main><footer>© 2026 Harbor Light Bakery · <Link to="/privacy">Privacy</Link></footer></div>
+const Home=()=><Layout><Title t="Harbor Light Bakery – Fresh sourdough daily" d="Family bakery in Portland"/><h1>Harbor Light Bakery</h1><p>Harbor Light Bakery is a family-owned bakery in Portland, Maine, founded in 1998. We bake sourdough, rye and seeded loaves every morning from 5 AM using stone-ground local flour.</p></Layout>
+const Services=()=><Layout><Title t="Services – Harbor Light Bakery" d="Catering and custom cakes"/><h1>Our services</h1><ul><li><Link to="/services/catering">Corporate catering</Link></li><li><Link to="/services/custom-cakes">Custom cakes</Link></li></ul><p>We offer corporate catering, custom celebration cakes and weekly bread subscriptions.</p></Layout>
+const Catering=()=><Layout><Title t="Corporate catering – Harbor Light Bakery" d="Catering for offices"/><h1>Corporate catering</h1><p>Corporate catering orders require 48 hours notice and start at 15 guests. Pricing is $12 per guest for a breakfast box and $18 per guest for a lunch box. Delivery within 20 miles of Portland is free.</p></Layout>
+const Cakes=()=>{const nav=useNavigate();return <Layout><Title t="Custom cakes – Harbor Light Bakery" d="Custom cakes"/><h1>Custom cakes</h1><p>Custom cakes need 5 days notice. A 8-inch cake serves 10 people and costs $55.</p><button onClick={()=>nav('/services/custom-cakes/gallery')}>View cake gallery</button></Layout>}
+const Gallery=()=><Layout><Title t="Cake gallery – Harbor Light Bakery" d="Gallery"/><h1>Cake gallery</h1><p>Our most popular cake is the lemon-blueberry layer cake, followed by the dark chocolate stout cake. Gluten-free cakes are available on request with 7 days notice.</p></Layout>
+const About=()=><Layout><Title t="About – Harbor Light Bakery" d="Our story"/><h1>About us</h1><p>The bakery was founded by Maria Okafor in 1998. Today it employs 14 people. Head baker Tomas Reyes trained in San Francisco.</p></Layout>
+const Contact=()=><Layout><Title t="Contact – Harbor Light Bakery" d="Hours and location"/><h1>Contact</h1><table><thead><tr><th>Day</th><th>Hours</th></tr></thead><tbody><tr><td>Mon–Fri</td><td>6:00 AM – 6:00 PM</td></tr><tr><td>Sat–Sun</td><td>7:00 AM – 3:00 PM</td></tr></tbody></table><p>Address: 41 Wharf Street, Portland, ME. Phone: 207-555-0143.</p></Layout>
+const Privacy=()=><Layout><Title t="Privacy – Harbor Light Bakery" d="Privacy"/><h1>Privacy policy</h1><p>We do not sell customer data. Order information is kept for 12 months.</p></Layout>
+createRoot(document.getElementById('root')).render(<BrowserRouter><Routes>
+<Route path="/" element={<Home/>}/><Route path="/services" element={<Services/>}/><Route path="/services/catering" element={<Catering/>}/>
+<Route path="/services/custom-cakes" element={<Cakes/>}/><Route path="/services/custom-cakes/gallery" element={<Gallery/>}/>
+<Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="/privacy" element={<Privacy/>}/></Routes></BrowserRouter>)

@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------- OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------------------------------------------------------------- secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------------------------------------------------------------- runtime (start.sh / stop.sh)
+.run/
+*.pid
+*.log
+*.out
+
+# ---------------------------------------------------------------- Python (backend)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# backend runtime state: database, vectors, downloaded models, tenants, backups, logs
+backend/data/
+backend/logs/
+backend/run/
+
+# ---------------------------------------------------------------- Node / Next.js (frontend)
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+frontend/public/widget.js
+frontend/AGENTS.md
+test-results/
+playwright-report/
+npm-debug.log*

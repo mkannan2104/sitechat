@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.env.local
+public/widget.js
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/

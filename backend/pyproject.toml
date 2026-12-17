@@ -1,0 +1,26 @@
+[project]
+name = "chatbot-ai"
+version = "0.1.0"
+description = "Local-first multi-tenant RAG chatbot engine (MLX + Qdrant)"
+requires-python = ">=3.11"
+dependencies = [
+  "mlx", "mlx-lm", "fastapi", "uvicorn[standard]", "httpx", "beautifulsoup4", "lxml",
+  "playwright", "qdrant-client", "sentence-transformers", "torch", "typer", "rich",
+  "pydantic", "pydantic-settings", "pyyaml", "psutil", "huggingface_hub", "sqlalchemy>=2.0", "alembic>=1.14", "croniter",
+]
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio"]
+postgres = ["psycopg[binary]>=3.2"]
+[project.scripts]
+chatbot-ai = "chatbot_ai.cli.main:app"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["chatbot_ai*"]
+[tool.setuptools.package-data]
+"chatbot_ai.platform" = ["migrations/script.py.mako"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = ["integration: needs models / qdrant / browser"]
