@@ -10,9 +10,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState, ErrorState, Skeleton } from "@/components/ui/feedback";
 import { Input, Select } from "@/components/ui/field";
+import { Segmented } from "@/components/ui/tabs";
 import { Pagination, Table, Td, Th } from "@/components/ui/table";
 import { qs } from "@/lib/api";
-import { cn } from "@/lib/cn";
 import { fmtDate, fmtNum, hostOf, timeAgo } from "@/lib/format";
 import { useApi } from "@/lib/hooks/use-api";
 import type { ChatbotList } from "@/lib/types";
@@ -41,15 +41,8 @@ export default function ChatbotsPage() {
         actions={<ButtonLink href="/app/chatbots/new"><Plus className="size-4" />New chatbot</ButtonLink>} />
       <Card>
         <div className="flex flex-col gap-3 border-b border-line p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="-mx-1 flex gap-1 overflow-x-auto px-1" role="tablist" aria-label="Filter by status">
-            {TABS.map(([k, l]) => (
-              <button key={k} role="tab" aria-selected={status === k} onClick={() => { setStatus(k); setPage(1); }}
-                className={cn("inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium",
-                  status === k ? "bg-white text-ink shadow-sm ring-1 ring-line" : "text-slate-600 hover:bg-slate-100")}>
-                {l}{data && <span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", status === k ? "bg-slate-100" : "bg-slate-100 text-slate-500")}>{data.counts[k] ?? 0}</span>}
-              </button>
-            ))}
-          </div>
+          <Segmented<string> label="Filter by status" value={status} onChange={(k) => { setStatus(k); setPage(1); }}
+            items={TABS.map(([k, l]) => ({ value: k, label: l, count: data ? data.counts[k] ?? 0 : undefined }))} />
           <div className="flex gap-2">
             <div className="relative flex-1 lg:w-72">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />

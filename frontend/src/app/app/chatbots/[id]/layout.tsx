@@ -55,14 +55,15 @@ export default function ChatbotLayout({ children }: { children: React.ReactNode 
         </div>
       </div>
       <nav className="-mx-4 mb-6 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0" aria-label="Chatbot sections">
-        <div className="flex gap-1">
+        <div className="flex gap-2">
           {TABS.map(([seg, label]) => {
             const href = seg ? `${base}/${seg}` : base;
             const active = seg ? path === href || path.startsWith(href + "/") : path === base;
             return (
               <Link key={seg} href={href} aria-current={active ? "page" : undefined}
-                className={cn("-mb-px shrink-0 border-b-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap",
-                  active ? "border-brand-600 text-brand-700" : "border-transparent text-slate-500 hover:border-slate-300 hover:text-ink")}>{label}</Link>
+                className={cn("-mb-px shrink-0 rounded-t-md border-b-2 px-3 pt-2 pb-3 text-sm font-medium whitespace-nowrap transition-colors",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500",
+                  active ? "border-brand-600 text-brand-700" : "border-transparent text-slate-600 hover:border-slate-300 hover:text-ink")}>{label}</Link>
             );
           })}
         </div>

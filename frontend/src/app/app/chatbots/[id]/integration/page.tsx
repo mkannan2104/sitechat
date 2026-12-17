@@ -1,9 +1,10 @@
 "use client";
+import { ChevronDown } from "lucide-react";
 import { useBot } from "@/components/app/bot-context";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { CodeBlock } from "@/components/ui/copy";
 import { Alert } from "@/components/ui/feedback";
-import { cn } from "@/lib/cn";
+import { Segmented } from "@/components/ui/tabs";
 import { useState } from "react";
 
 const PLATFORMS = ["HTML / PHP", "WordPress", "React", "Next.js", "Vue", "Angular"] as const;
@@ -28,18 +29,18 @@ export default function IntegrationTab() {
         <CardHeader title="Add to your website" description="Copy this one line of code and paste it into your website. It won't change your website's look." />
         <CardBody className="space-y-4">
           <CodeBlock code={snippet} label="Your code" />
-          <p className="text-sm text-slate-600">Where to paste it:</p>
-          <div className="-mx-1 flex gap-1 overflow-x-auto px-1" role="tablist" aria-label="Website type">
-            {PLATFORMS.map((p) => <button key={p} role="tab" aria-selected={tab === p} onClick={() => setTab(p)}
-              className={cn("h-8 shrink-0 rounded-md px-3 text-[13px] font-medium", tab === p ? "bg-white text-ink shadow-sm ring-1 ring-line" : "text-slate-600 hover:bg-slate-100")}>{p}</button>)}
-          </div>
+          <p className="pt-2 text-sm font-medium text-slate-800">Where to paste it</p>
+          <Segmented label="Website type" value={tab} onChange={setTab} items={PLATFORMS.map((p) => ({ value: p, label: p }))} />
           <p className="text-sm text-slate-600">{code[tab].note}</p>
           <CodeBlock code={code[tab].code} label="Code" />
         </CardBody>
       </Card>
       <Card>
         <details className="group">
-          <summary className="cursor-pointer list-none px-5 py-4 text-sm font-medium text-ink hover:bg-slate-50/60">For your web developer <span className="font-normal text-muted">— optional extras</span></summary>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 text-sm font-medium text-ink hover:bg-slate-50/60 [&::-webkit-details-marker]:hidden">
+            <span>For your web developer <span className="font-normal text-muted">— optional extras</span></span>
+            <ChevronDown className="size-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
           <CardBody className="space-y-3 border-t border-line text-sm text-slate-600">
             <p>To count a goal like a sign-up, purchase or booking (see Settings → Goals → “Your website reports an action”), add this line where the action happens:</p>
             <CodeBlock code={`window.SiteChat && window.SiteChat.track("signup");`} label="Code" />

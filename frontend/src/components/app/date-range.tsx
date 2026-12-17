@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { cn } from "@/lib/cn";
+import { Segmented } from "@/components/ui/tabs";
 
 export type Range = { preset: string; from: string; to: string; granularity: "day" | "week" | "month" };
 const PRESETS = [
@@ -28,30 +28,21 @@ export function useRange(initial = "30d") {
 /** Filters row: preset ranges, custom dates, granularity. All values go to the backend; nothing is computed client-side. */
 export function DateRangeFilter({ range, onChange }: { range: Range; onChange: (r: Range) => void }) {
   const today = iso(new Date());
-  const seg = "h-8 px-3 text-[13px] font-medium rounded-md transition-colors";
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <div className="inline-flex rounded-lg border border-line bg-white p-0.5 shadow-sm" role="group" aria-label="Date range">
-        {PRESETS.map((p) => (
-          <button key={p.id} type="button" onClick={() => onChange(presetRange(p.id))} aria-pressed={range.preset === p.id}
-            className={cn(seg, range.preset === p.id ? "bg-brand-50 text-brand-700" : "text-slate-600 hover:bg-slate-100")}>{p.label}</button>
-        ))}
-      </div>
-      <div className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2 py-1 shadow-sm">
+      <Segmented mode="group" label="Date range" value={range.preset} onChange={(id) => onChange(presetRange(id))}
+        items={PRESETS.map((p) => ({ value: p.id as string, label: p.label }))} />
+      <div className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-white px-3 shadow-sm ring-1 ring-inset ring-line focus-within:ring-2 focus-within:ring-brand-500">
         <label className="sr-only" htmlFor="dr-from">From</label>
         <input id="dr-from" type="date" value={range.from} max={range.to} onChange={(e) => e.target.value && onChange({ ...range, preset: "custom", from: e.target.value })}
-          className="h-6 bg-transparent text-[13px] text-slate-700 focus:outline-none" />
+          className="h-7 bg-transparent text-[13px] text-slate-700 focus:outline-none" />
         <span className="text-slate-400">–</span>
         <label className="sr-only" htmlFor="dr-to">To</label>
         <input id="dr-to" type="date" value={range.to} min={range.from} max={today} onChange={(e) => e.target.value && onChange({ ...range, preset: "custom", to: e.target.value })}
-          className="h-6 bg-transparent text-[13px] text-slate-700 focus:outline-none" />
+          className="h-7 bg-transparent text-[13px] text-slate-700 focus:outline-none" />
       </div>
-      <div className="inline-flex rounded-lg border border-line bg-white p-0.5 shadow-sm" role="group" aria-label="Group by">
-        {(["day", "week", "month"] as const).map((g) => (
-          <button key={g} type="button" onClick={() => onChange({ ...range, granularity: g })} aria-pressed={range.granularity === g}
-            className={cn(seg, "capitalize", range.granularity === g ? "bg-white text-ink shadow-sm ring-1 ring-line" : "text-slate-600 hover:bg-slate-100")}>{g === "day" ? "Daily" : g === "week" ? "Weekly" : "Monthly"}</button>
-        ))}
-      </div>
+      <Segmented mode="group" label="Group by" value={range.granularity} onChange={(g) => onChange({ ...range, granularity: g })}
+        items={[{ value: "day", label: "Daily" }, { value: "week", label: "Weekly" }, { value: "month", label: "Monthly" }] as const} />
     </div>
   );
 }
