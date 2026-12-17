@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- Demo test seed (`backend/scripts/seed_demo.py`) and screenshot capture (`backend/scripts/take_screenshots.py`) with fictional data.
+- README screenshots, architecture diagram, step-by-step demo guide and SMTP setup guide.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added
