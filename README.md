@@ -12,6 +12,7 @@ LLM, Qdrant for vectors). No cloud AI APIs are used.
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![Qdrant](https://img.shields.io/badge/Qdrant-vector%20DB-DC244C)
 ![MLX](https://img.shields.io/badge/MLX-Apple%20Silicon-000000?logo=apple)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Features
 
@@ -225,3 +226,7 @@ Angular and WordPress embeds are documented but were not tested locally.
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, and
 [SECURITY.md](SECURITY.md) to report a vulnerability.
+
+## License
+
+Released under the [MIT License](LICENSE).
